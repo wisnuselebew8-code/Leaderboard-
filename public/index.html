@@ -7,62 +7,98 @@
 <style>
   *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
   body{
-    min-height:100vh;padding:36px 16px 50px;text-align:center;color:#fff;
+    min-height:100vh;padding:36px 16px 50px;text-align:center;color:#fff;overflow-x:hidden;
     background:
-      radial-gradient(600px 300px at 50% -50px, rgba(255,193,7,.35), transparent 70%),
-      radial-gradient(500px 300px at 90% 100%, rgba(124,58,237,.35), transparent 70%),
-      #09090f;
+      radial-gradient(650px 320px at 50% -60px, rgba(255,193,7,.38), transparent 70%),
+      radial-gradient(550px 380px at 95% 45%, rgba(168,85,247,.38), transparent 70%),
+      radial-gradient(550px 380px at 0% 90%, rgba(34,211,238,.28), transparent 70%),
+      #07070f;
   }
-  h1{
-    font-size:30px;font-weight:900;letter-spacing:.5px;
-    background:linear-gradient(90deg,#fff,#ffd54a,#fff);
-    -webkit-background-clip:text;background-clip:text;color:transparent;
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;
+    background:
+      linear-gradient(rgba(168,85,247,.5) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(168,85,247,.5) 1px,transparent 1px);
+    background-size:42px 42px;
+    mask-image:linear-gradient(to bottom,black,transparent 75%);
+    -webkit-mask-image:linear-gradient(to bottom,black,transparent 75%);
   }
-  .sub{color:#9ca3af;font-size:14px;margin:6px 0 34px}
+  body>*{position:relative;z-index:1}
 
-  .podium{display:flex;align-items:flex-end;justify-content:center;gap:12px;max-width:520px;margin:0 auto 28px}
+  h1{
+    font-size:32px;font-weight:900;letter-spacing:1px;
+    background:linear-gradient(90deg,#22d3ee,#fff,#ffd54a,#a855f7,#22d3ee);
+    background-size:220% auto;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:geser 5s linear infinite;
+    filter:drop-shadow(0 0 18px rgba(255,213,74,.45));
+  }
+  @keyframes geser{to{background-position:220% center}}
+  .sub{color:#a5b4fc;font-size:14px;margin:8px 0 36px;text-shadow:0 0 12px rgba(129,140,248,.8)}
+
+  .podium{display:flex;align-items:flex-end;justify-content:center;gap:12px;max-width:520px;margin:0 auto 30px}
   .tempat{flex:1;animation:naik .6s ease both}
   .juara1{animation-delay:.15s}.juara3{animation-delay:.3s}
   @keyframes naik{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-  .medali{font-size:40px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6))}
-  .juara1 .medali{font-size:52px}
-  .nama{font-weight:800;font-size:16px;margin-top:4px;word-break:break-word}
+  .medali{font-size:40px;animation:melayang 2.4s ease-in-out infinite}
+  .juara1 .medali{font-size:54px;filter:drop-shadow(0 0 16px rgba(255,213,74,.95))}
+  .juara2 .medali{filter:drop-shadow(0 0 14px rgba(226,232,240,.9))}
+  .juara3 .medali{filter:drop-shadow(0 0 14px rgba(251,146,60,.9));animation-delay:.4s}
+  .juara2 .medali{animation-delay:.2s}
+  @keyframes melayang{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  .nama{font-weight:800;font-size:16px;margin-top:4px;word-break:break-word;text-shadow:0 0 10px rgba(255,255,255,.45)}
   .file{
-    display:inline-block;margin:6px 0 12px;padding:4px 12px;border-radius:999px;
-    background:rgba(255,213,74,.14);border:1px solid rgba(255,213,74,.4);
+    display:inline-block;margin:7px 0 12px;padding:4px 12px;border-radius:999px;
+    background:rgba(255,213,74,.12);border:1px solid rgba(255,213,74,.65);
     color:#ffd54a;font-size:13px;font-weight:700;
+    box-shadow:0 0 14px rgba(255,193,7,.35),inset 0 0 10px rgba(255,193,7,.18);
   }
   .balok{
+    position:relative;overflow:hidden;
     border-radius:16px 16px 0 0;display:flex;align-items:center;justify-content:center;
     font-size:34px;font-weight:900;color:rgba(0,0,0,.65);
-    border:1px solid rgba(255,255,255,.25);border-bottom:none;
-    backdrop-filter:blur(8px);
+    border:1px solid rgba(255,255,255,.35);border-bottom:none;
   }
-  .juara1 .balok{height:138px;background:linear-gradient(180deg,rgba(255,224,130,.95),rgba(255,160,0,.75));box-shadow:0 0 40px rgba(255,193,7,.45)}
-  .juara2 .balok{height:100px;background:linear-gradient(180deg,rgba(245,245,245,.9),rgba(158,158,158,.65))}
-  .juara3 .balok{height:74px;background:linear-gradient(180deg,rgba(255,204,128,.9),rgba(161,136,127,.65))}
+  .balok::after{
+    content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);
+    transform:skewX(-20deg);animation:kilau 3s ease-in-out infinite;
+  }
+  @keyframes kilau{0%,55%{left:-80%}90%,100%{left:135%}}
+  .juara1 .balok{height:140px;background:linear-gradient(180deg,rgba(255,232,150,.96),rgba(255,160,0,.78));box-shadow:0 0 45px rgba(255,193,7,.6)}
+  .juara2 .balok{height:102px;background:linear-gradient(180deg,rgba(248,250,252,.92),rgba(148,163,184,.68));box-shadow:0 0 32px rgba(226,232,240,.4)}
+  .juara3 .balok{height:76px;background:linear-gradient(180deg,rgba(255,204,128,.92),rgba(180,83,9,.68));box-shadow:0 0 32px rgba(251,146,60,.45)}
 
   .card{
-    max-width:520px;margin:0 auto 18px;padding:18px;text-align:left;
-    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+    position:relative;max-width:520px;margin:0 auto 18px;padding:18px;text-align:left;
+    background:rgba(13,13,28,.72);border:1px solid rgba(168,85,247,.5);
     border-radius:20px;backdrop-filter:blur(14px);
-    box-shadow:0 20px 40px rgba(0,0,0,.35);
+    box-shadow:0 0 24px rgba(168,85,247,.28),0 20px 40px rgba(0,0,0,.4),inset 0 0 22px rgba(168,85,247,.08);
   }
-  .card h2{font-size:17px;text-align:center;margin-bottom:14px}
+  .card::before{
+    content:"";position:absolute;top:-1px;left:12%;right:12%;height:2px;border-radius:99px;
+    background:linear-gradient(90deg,transparent,#22d3ee,#a855f7,#ffd54a,transparent);
+    box-shadow:0 0 14px rgba(168,85,247,.9);
+  }
+  .card h2{font-size:17px;text-align:center;margin-bottom:14px;text-shadow:0 0 12px rgba(255,213,74,.7)}
   .row{
     display:flex;justify-content:space-between;align-items:center;gap:10px;
     padding:13px 14px;margin:8px 0;border-radius:14px;
-    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);
+    background:rgba(255,255,255,.045);border:1px solid rgba(129,140,248,.28);
+    transition:.2s;
   }
+  .row:hover{border-color:rgba(34,211,238,.75);box-shadow:0 0 16px rgba(34,211,238,.3);transform:translateY(-1px)}
   .row b{font-size:16px;word-break:break-word}
-  .row span{color:#ffd54a;font-weight:800;white-space:nowrap}
-  .hadiah .row span{color:#4ade80}
+  .row span{color:#ffd54a;font-weight:800;white-space:nowrap;text-shadow:0 0 10px rgba(255,193,7,.65)}
+  .hadiah{border-color:rgba(74,222,128,.45);box-shadow:0 0 24px rgba(74,222,128,.2),0 20px 40px rgba(0,0,0,.4)}
+  .hadiah .row{border-color:rgba(74,222,128,.3)}
+  .hadiah .row span{color:#4ade80;text-shadow:0 0 10px rgba(74,222,128,.7)}
 </style>
 </head>
 <body>
 
 <h1>🏆 LEADERBOARD BALAP</h1>
-<p class="sub">Pemenang balap beli file/res terbanyak</p>
+<p class="sub">⚡ Pemenang balap beli file/res terbanyak ⚡</p>
 
 <div class="podium">
   <div class="tempat juara2">
@@ -83,6 +119,8 @@
   <div class="row"><b>🥇 <span id="ln1" style="color:#fff">...</span></b><span id="lf1">0 File/Res</span></div>
   <div class="row"><b>🥈 <span id="ln2" style="color:#fff">...</span></b><span id="lf2">0 File/Res</span></div>
   <div class="row"><b>🥉 <span id="ln3" style="color:#fff">...</span></b><span id="lf3">0 File/Res</span></div>
+  <div class="row"><b>4️⃣ <span id="ln4" style="color:#fff">...</span></b><span id="lf4">0 File/Res</span></div>
+  <div class="row"><b>5️⃣ <span id="ln5" style="color:#fff">...</span></b><span id="lf5">0 File/Res</span></div>
 </div>
 
 <div class="card hadiah">
@@ -95,9 +133,13 @@
 <script>
 async function load(){
   const d = await (await fetch('/api/leaderboard')).json();
+
   for(let i=1;i<=3;i++){
     document.getElementById('n'+i).textContent=d[i].nama;
     document.getElementById('f'+i).textContent=d[i].file.toLocaleString('id-ID')+' File/Res';
+  }
+
+  for(let i=1;i<=5;i++){
     document.getElementById('ln'+i).textContent=d[i].nama;
     document.getElementById('lf'+i).textContent=d[i].file.toLocaleString('id-ID')+' File/Res';
   }
