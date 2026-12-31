@@ -93,14 +93,17 @@
 </div>
 
 <script>
-fetch('/api/leaderboard').then(r=>r.json()).then(d=>{
+async function load(){
+  const d = await (await fetch('/api/leaderboard')).json();
   for(let i=1;i<=3;i++){
     document.getElementById('n'+i).textContent=d[i].nama;
     document.getElementById('f'+i).textContent=d[i].file.toLocaleString('id-ID')+' File/Res';
     document.getElementById('ln'+i).textContent=d[i].nama;
     document.getElementById('lf'+i).textContent=d[i].file.toLocaleString('id-ID')+' File/Res';
   }
-});
+}
+load();
+setInterval(load, 5000);
 </script>
 </body>
 </html>
