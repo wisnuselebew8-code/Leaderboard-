@@ -1,14 +1,17 @@
-async function redis(command) {
-  const res = await fetch(process.env.UPSTASH_REDIS_REST_URL, {
+async function redis(cmd) {
+  const r = await fetch(process.env.UPSTASH_REDIS_REST_URL, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${process.env.UPSTASH_REDIS_REST_TOKEN}`,
       "Content-Type": "application/json",
     },
-    body: JSON.stringify(command),
+    body: JSON.stringify(cmd),
   });
-  const data = await res.json();
-  return data.result;
+  return (await r.json()).result;
+}
+
+async function getBuyers() {
+  return JSON.parse((await redis(["GET", "buyers"])) || "{}");
 }
 
 export default async function handler(req, res) {
@@ -41,32 +44,38 @@ export default async function handler(req, res) {
     } else if (args.length < 2 || isNaN(args[args.length - 1])) {
       reply = "Formatnya gini:\n/addjuara Roxy 20000";
     } else {
-      const points = parseInt(args[args.length - 1]);
-      const name = args.slice(0, -1).join(" ");
-      const total = await redis(["ZINCRBY", "leaderboard", points, name]);
-      reply = `Total buy ${name} sekarang ${total} 🗿`;
+      const jumlah = parseInt(args[args.length - 1]);
+      const nama = args.slice(0, -1).join(" ");
+      const data = await getBuyers();
+      const key = nama.toLowerCase();
+
+      if (!data[key]) data[key] = { nama, file: 0 };
+      data[key].file += jumlah;
+
+      await redis(["SET", "buyers", JSON.stringify(data)]);
+      reply = `Total buy ${nama} sekarang ${data[key].file} 🗿`;
     }
   } else if (command === "/leaderboard" || command === "/topjuara") {
-    const data = await redis(["ZREVRANGE", "leaderboard", 0, 9, "WITHSCORES"]);
-    if (!data || data.length === 0) {
+    const data = await getBuyers();
+    const urut = Object.values(data).sort((a, b) => b.file - a.file);
+
+    if (urut.length === 0) {
       reply = "Leaderboardnya masih kosong 🗿";
     } else if (command === "/topjuara") {
-      reply = `🏆 Buyer paling besar:\n\n🥇 ${data[0]} - ${data[1]}`;
+      reply = `🏆 Buyer paling besar:\n\n🥇 ${urut[0].nama} - ${urut[0].file}`;
     } else {
       const medals = ["🥇", "🥈", "🥉"];
-      const lines = [];
-      for (let i = 0; i < data.length; i += 2) {
-        const rank = i / 2;
-        const label = rank < 3 ? medals[rank] : `${rank + 1}.`;
-        lines.push(`${label} ${data[i]} - ${data[i + 1]}`);
-      }
+      const lines = urut.slice(0, 10).map((item, i) => {
+        const label = i < 3 ? medals[i] : `${i + 1}.`;
+        return `${label} ${item.nama} - ${item.file}`;
+      });
       reply = "🏆 Leaderboard Top 10\nJuara diambil 1-3\n\n" + lines.join("\n");
     }
   } else if (command === "/resetjuara") {
     if (!isAdmin) {
       reply = "Lu bukan admin jir 🗿";
     } else {
-      await redis(["DEL", "leaderboard"]);
+      await redis(["DEL", "buyers"]);
       reply = "Leaderboardnya udah dikosongin 🗿";
     }
   }
